@@ -12,15 +12,38 @@ This application profiles CSV datasets, detects missing, invalid, duplicate and 
 
 ---
 
+## Analiz akışı / Analysis workflow
+
+```mermaid
+flowchart TD
+    A["CSV dataset / Veri seti"]:::input --> B["pandas profiling / Profilleme"]:::process
+    B --> C["Rules + IQR analysis / Kural ve aykırı değer analizi"]:::process
+    C --> D["Completeness · Validity · Uniqueness"]:::process
+    D --> E["Explainable quality score / Kalite skoru"]:::result
+    E --> F["SQL Server history / Analiz geçmişi"]:::store
+    F --> G["Streamlit report / Rapor ve trend"]:::result
+
+    classDef input fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e,stroke-width:1.5px
+    classDef process fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e,stroke-width:1.5px
+    classDef result fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:1.5px
+    classDef store fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-width:1.5px
+```
+
+> CSV yükleme ekranı ve kalıcı kayıt işlemi ayrı çalışır; analiz geçmişi komut satırı ile kaydedilir. / Dashboard upload and persistent storage are separate; the command-line analysis writes history to SQL Server.
+
 ## Ekran Görüntüleri / Screenshots
 
 ### CSV analizi / CSV analysis
 
 ![CSV analysis dashboard](docs/screenshots/dashboard-csv-analysis.png)
 
+*Veri kalite skorları ve tespit edilen sorunlar / Quality scores and detected issues.*
+
 ### SQL Server kalite geçmişi / SQL Server quality history
 
 ![SQL Server quality history](docs/screenshots/dashboard-sql-history.png)
+
+*Geçmiş analizlerin karşılaştırılması / Historical comparison of analysis results.*
 
 ---
 
@@ -54,19 +77,7 @@ Gerçek veri setlerinde eksik bilgiler, biçim hataları, mantıksız sayısal d
 
 ## Nasıl Çalışır?
 
-```text
-CSV dosyası
-    ↓
-pandas ile veri profilleme
-    ↓
-Doğrulama kuralları ve IQR analizi
-    ↓
-Kalite metrikleri ve genel skor
-    ↓
-pyodbc ile Microsoft SQL Server'a kayıt
-    ↓
-Streamlit dashboard ve geçmiş trend analizi
-```
+Yukarıdaki [analiz akışı](#analiz-akışı--analysis-workflow), CSV profilini, kalite kontrollerini ve sonuçların SQL Server üzerinden raporlanmasını özetler.
 
 ## Veri Kalitesi Metrikleri
 
@@ -265,19 +276,7 @@ The project demonstrates practical use of Python, pandas, NumPy, SQL Server, dir
 
 ## Workflow
 
-```text
-CSV file
-    ↓
-pandas profiling
-    ↓
-Validation rules and IQR analysis
-    ↓
-Quality metrics and overall score
-    ↓
-Microsoft SQL Server storage through pyodbc
-    ↓
-Streamlit dashboard and historical trend analysis
-```
+The [analysis workflow](#analiz-akışı--analysis-workflow) above shows CSV profiling, quality checks and SQL Server reporting.
 
 ## Quality Metrics
 
