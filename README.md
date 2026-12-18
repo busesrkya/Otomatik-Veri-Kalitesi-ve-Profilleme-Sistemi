@@ -1,12 +1,14 @@
 # Otomatik Veri Kalitesi ve Profilleme Sistemi
 
-## Automated Data Quality & Profiling System
+**Automated Data Quality & Profiling System**
 
-Python ve Microsoft SQL Server ile geliştirilen; CSV dosyalarını profilleyen, veri kalitesi sorunlarını tespit eden, açıklanabilir kalite skorları hesaplayan ve sonuçları geçmiş analizlerle birlikte saklayan bir portföy projesi.
+[Türkçe](#türkçe) · [English](#english) · [Ekran Görüntüleri / Screenshots](#ekran-görüntüleri--screenshots) · [Doğrulanmış Örnek Sonuç](#doğrulanmış-örnek-sonuç)
 
-A portfolio project built with Python and Microsoft SQL Server that profiles CSV files, detects data-quality issues, calculates explainable quality scores, and preserves historical analysis results.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square) ![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 
-[Türkçe](#türkçe) · [English](#english) · [Ekran Görüntüleri / Screenshots](#ekran-görüntüleri--screenshots)
+CSV dosyalarındaki eksik, hatalı, tekrarlanan ve potansiyel aykırı kayıtları otomatik tespit eden bir veri kalitesi ve profilleme uygulaması geliştirdim. Sonuçlar SQL Server'da saklanarak geçmiş analizlerle karşılaştırılıyor; Streamlit arayüzü üzerinden kalite skoru ve sorunlar görselleştiriliyor. Mevcut sürüm kural tabanlı kontroller ve istatistiksel yöntemler kullanır, makine öğrenmesi içermez.
+
+This application profiles CSV datasets, detects missing, invalid, duplicate and potentially anomalous records, and visualizes data quality scores. SQL Server maintains historical analyses for comparison, while Streamlit provides the reporting interface. The current version uses rule-based checks and statistical methods, not machine learning.
 
 ---
 
@@ -240,12 +242,6 @@ Aşağıdakiler mevcut sürümde uygulanmamıştır:
 - Zamanlanmış analiz ve bildirimler
 - Kullanıcı tarafından tanımlanabilen ek doğrulama kuralları
 
-## CV Proje Açıklaması
-
-Python ve Microsoft SQL Server kullanarak otomatik veri kalitesi ve profilleme sistemi geliştirdim. Eksik değer, duplicate kayıt, kural tabanlı doğrulama ve IQR aykırı değer analizleri uyguladım; kalite metriklerini geçmiş karşılaştırması için SQL Server'da sakladım ve sonuçların görselleştirilmesi için Streamlit dashboard oluşturdum.
-
----
-
 # English
 
 ## Overview
@@ -375,8 +371,3 @@ The following items are ideas and are **not implemented** in the current version
 - Scheduled analysis and notifications
 - User-defined validation rules
 
-## CV Project Description
-
-Developed an automated data-quality and profiling system using Python and Microsoft SQL Server. Implemented missing-value, duplicate, rule-based validity, and IQR outlier analysis; stored versioned quality metrics for historical comparison; and built a Streamlit dashboard for reporting and trend visualization.
-
-**Technologies:** Python | Microsoft SQL Server | pandas | NumPy | pyodbc | Streamlit | Plotly
